@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mikuu Finance Dashboard
 
-## Getting Started
+Mikuu Finance Dashboard is a near-SaaS household finance product built with `Next.js`, `shadcn/ui`, `TypeScript`, and Supabase-ready infrastructure. It ships with demo-auth fallbacks so the full product can be explored before live credentials are added.
 
-First, run the development server:
+## What’s inside
+
+- Owner and household-member demo auth flows
+- Dashboard routes for overview, transactions, budgets, goals, accounts, insights, household, settings, and onboarding
+- Manual transaction CRUD and CSV import sandbox
+- Shared and private budget envelopes with goal tracking
+- Plaid-ready API stub with graceful fallback when credentials are missing
+- Supabase client/server helpers and starter SQL schema
+
+## Local run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) and sign in through the seeded demo accounts.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `.env.example` to `.env.local` and fill in the values when you are ready to move beyond demo mode.
 
-## Learn More
+Required variables:
 
-To learn more about Next.js, take a look at the following resources:
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `PLAID_CLIENT_ID`
+- `PLAID_SECRET`
+- `PLAID_ENV`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Data model starter
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Starter SQL lives in [supabase/schema.sql](./supabase/schema.sql) and includes:
 
-## Deploy on Vercel
+- `households`
+- `household_members`
+- `budgets`
+- `transactions`
+- `savings_goals`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Product roles
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `owner`: linked accounts, settings, onboarding, and household management
+- `member`: shared budgets, shared goals, and transaction entry
+
+## Integration note
+
+`/api/plaid/link` returns a demo payload until live env vars are present. Replace that route with a real Plaid link-token exchange when you are ready.
